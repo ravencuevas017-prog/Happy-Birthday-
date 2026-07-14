@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card-container">
+        <!-- Decorative bouquet inside the card -->
+        <div class="bouquet">🌷🎉🌷</div>
+        
+        <h1 class="title">Happy Birthday! 🎉</h1>
+        <p class="message">Wishing you a beautiful day filled with love, laughter, and endless happiness. May all your dreams come true!</p>
+        
+        <!-- Animated Cake -->
+        <div class="cake">
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+            <div class="tier tier-top"></div>
+            <div class="tier tier-middle"></div>
+            <div class="tier tier-bottom"></div>
+        </div>
+
+        <button class="celebrate-btn" onclick="burstCelebration()">Celebrate! 🌷✨</button>
+    </div>
+
+    <!-- Background Garden Borders -->
+    <div class="tulip-garden garden-left">
+        <div class="garden-tulip"></div>
+        <div class="garden-tulip"></div>
+        <div class="garden-tulip"></div>
+    </div>
+    <div class="tulip-garden garden-right">
+        <div class="garden-tulip"></div>
+        <div class="garden-tulip"></div>
+        <div class="garden-tulip"></div>
+    </div>
+
+    <!-- Container for dynamic falling elements -->
+    <div id="celebration-wrapper"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

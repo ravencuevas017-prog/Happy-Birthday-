@@ -1,0 +1,190 @@
+/* Global Reset and Background */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card Styling */
+.card-container {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    z-index: 10;
+    border: 3px dashed #ffb3ba;
+}
+
+.bouquet {
+    font-size: 2.5rem;
+    margin-bottom: -10px;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+.title {
+    color: #ff6b81;
+    font-size: 2.5rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite alternate;
+}
+
+.message {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Cake Graphics */
+.cake {
+    position: relative;
+    width: 150px;
+    height: 120px;
+    margin: 0 auto 30px auto;
+}
+
+.tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f3a683;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 4px solid #f19066;
+}
+
+.tier-bottom { width: 140px; height: 40px; bottom: 0; }
+.tier-middle { width: 110px; height: 35px; bottom: 40px; background-color: #f7d794; border-bottom-color: #f5cd79; }
+.tier-top { width: 80px; height: 30px; bottom: 75px; background-color: #ea8685; border-bottom-color: #e66767; }
+
+/* Candle and Flame Graphics */
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 25px;
+    background: linear-gradient(to right, #ffffff, #eccc68);
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.flame {
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    background-color: #ff7f50;
+    border-radius: 50% 50% 20% 20%;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.6s infinite alternate;
+    box-shadow: 0 0 10px #ff7f50;
+}
+
+/* Interaction Button */
+.celebrate-btn {
+    background-color: #ff6b81;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+}
+
+.celebrate-btn:hover {
+    background-color: #ff4757;
+    transform: scale(1.05);
+}
+
+/* --- TULIP BACKGROUND GARDEN --- */
+.tulip-garden {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    gap: 15px;
+    z-index: 1;
+}
+
+.garden-left { left: 5%; }
+.garden-right { right: 5%; }
+
+.garden-tulip {
+    position: relative;
+    width: 30px;
+    height: 40px;
+    background-color: #ff4d6d;
+    border-radius: 15px 15px 5px 5px;
+}
+
+.garden-tulip::before, .garden-tulip::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 18px;
+    height: 40px;
+    background-color: #ff758f;
+    border-radius: 15px 15px 5px 5px;
+}
+
+.garden-tulip::before { left: -5px; transform: rotate(-10deg); }
+.garden-tulip::after { right: -5px; transform: rotate(10deg); }
+
+/* --- DYNAMIC CELEBRATION LAYER --- */
+#celebration-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* Paper Confetti Particle Class */
+.confetti {
+    position: absolute;
+    animation: fall linear forwards;
+}
+
+/* Falling Tulip Flower Class */
+.falling-tulip {
+    position: absolute;
+    user-select: none;
+    animation: fall linear forwards;
+}
+
+/* Keyframe Animations */
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+@keyframes sway {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    100% { transform: translateX(-48%) scale(1.1); opacity: 1; }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
